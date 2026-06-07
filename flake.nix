@@ -54,6 +54,38 @@
             '';
           };
         };
+
+        packages = {
+          default = pkgs.python3Packages.buildPythonPackage rec {
+            pname = "glad";
+            pyproject = true;
+            version = "2.0.8";
+
+            src = ./.;
+
+            build-system = with pkgs.python3Packages; [ setuptools ];
+
+            dependencies = with pkgs.python3Packages; [
+              jinja2
+            ];
+          };
+
+          release = pkgs.python3Packages.buildPythonPackage rec {
+            pname = "glad";
+            pyproject = true;
+            version = "2.0.8";
+
+            src = ./.;
+
+            build-system = with pkgs.python3Packages; [ setuptools ];
+
+            dependencies = with pkgs.python3Packages; [
+              jinja2
+            ];
+
+            postFixup = "wrapProgram $out/bin/glad --add-flags '--quiet'";
+          };
+        };
       }
     );
 }
